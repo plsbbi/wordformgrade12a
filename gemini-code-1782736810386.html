@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chuyên Đề Từ Loại Word Form Tổng Hợp (Câu 1 - 50) - Ms Lê Hằng English</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-color: #8854C0;
+            --accent-color: #FDCB6E;
+            --teal-color: #00C9A7;
+            --correct-color: #00D26A;
+            --wrong-color: #FF4757;
+            --text-color: #2D3436;
+            --card-bg: #FFFFFF;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Quicksand', sans-serif;
+            margin: 0; padding: 0;
+        }
+
+        body {
+            background: linear-gradient(-45deg, #8854C0, #FDCB6E, #00C9A7, #FF7675);
+            background-size: 400% 400%;
+            animation: gradientAnim 12s ease infinite;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 0; opacity: 0.12; pointer-events: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Cg fill='%23ffffff'%3E%3Cpath d='M20 20 L30 20 L30 30 L20 30 Z M70 20 A 8 8 0 1 1 70 36 A 8 8 0 1 1 70 20 M50 70 L55 80 L65 80 L57 86 L60 96 L50 90 L40 96 L43 86 L35 80 L45 80 Z' /%3E%3C/g%3E%3C/svg%3E");
+            animation: patternFloat 25s linear infinite;
+        }
+
+        @keyframes gradientAnim {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes patternFloat {
+            0% { background-position: 0 0; }
+            100% { background-position: 500px 1000px; }
+        }
+
+        .container {
+            width: 100%;
+            max-width: 780px;
+            z-index: 1;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        header h5 {
+            font-size: 1.05rem;
+            color: #FFFFFF;
+            background: rgba(0, 0, 0, 0.15);
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 30px;
+            backdrop-filter: blur(5px);
+            font-weight: 700;
+        }
+
+        .warning-box {
+            background: #FFEAA7;
+            border: 4px solid #FDCB6E;
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 0 #E17055;
+            color: #2D3436;
+            text-align: center;
+        }
+
+        .warning-box h4 {
+            font-size: 1.25rem;
+            color: #D63031;
+            margin-bottom: 8px;
+            font-weight: 900;
+        }
+
+        .warning-box p {
+            font-size: 0.98rem;
+            line-height: 1.5;
+            font-weight: 700;
+        }
+
+        .question-card {
+            background: var(--card-bg);
+            border-radius: 22px;
+            padding: 24px;
+            margin-bottom: 25px;
+            box-shadow: 0 8px 0 rgba(0,0,0,0.1);
+            border: 3px solid #E0E0E0;
+        }
+
+        .card-meta-title {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #A0A0A0;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+
+        .question-text {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--text-color);
+            line-height: 1.6;
+            margin-bottom: 18px;
+            background: #F8F9FA;
+            padding: 14px;
+            border-radius: 12px;
+            border-left: 5px solid #6C5CE7;
+        }
+
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option-btn {
+            background: #FFFFFF;
+            border: 3px solid #E0E0E0;
+            border-radius: 18px;
+            padding: 14px 20px;
+            font-size: 1.02rem;
+            font-weight: 700;
+            color: var(--text-color);
+            text-align: left;
+            cursor: pointer;
+            box-shadow: 0 6px 0 #E0E0E0;
+            transition: transform 0.1s ease, box-shadow 0.1s ease;
+            width: 100%;
+        }
+
+        .option-btn:hover:not(.disabled) {
+            transform: scale(1.01) translateY(-2px);
+            box-shadow: 0 8px 0 #D0D0D0;
+            background: #FAEDFF;
+        }
+
+        .option-btn.correct {
+            background: var(--correct-color) !important;
+            border-color: #00B359 !important;
+            color: white !important;
+            box-shadow: 0 6px 0 #008040 !important;
+        }
+
+        .option-btn.wrong {
+            background: var(--wrong-color) !important;
+            border-color: #E03847 !important;
+            color: white !important;
+            box-shadow: 0 6px 0 #B32431 !important;
+        }
+
+        .option-btn.disabled {
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+
+        @keyframes shakeAction {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-8px); }
+            40%, 80% { transform: translateX(8px); }
+        }
+
+        .shake-animation { animation: shakeAction 0.4s ease-in-out; }
+
+        .explanation-box {
+            margin-top: 20px;
+            background: #F3EAFE;
+            border-left: 6px solid var(--primary-color);
+            border-radius: 12px;
+            padding: 15px 18px;
+            display: none;
+            animation: slideDown 0.4s ease forwards;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .explanation-title {
+            color: var(--primary-color);
+            font-weight: 900;
+            font-size: 1.05rem;
+            margin-bottom: 8px;
+        }
+
+        .explanation-content {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: #333333;
+        }
+
+        .submit-section {
+            text-align: center;
+            margin: 40px 0;
+        }
+
+        .submit-all-btn {
+            background: #6C5CE7; color: white; border: none;
+            padding: 16px 45px; font-size: 1.3rem; font-weight: 900;
+            border-radius: 22px; cursor: pointer; box-shadow: 0 6px 0 #4834D4;
+        }
+
+        #confetti-canvas {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: 999;
+        }
+
+        .modal-mask {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.6); display: flex;
+            justify-content: center; align-items: center; z-index: 1000;
+            opacity: 0; pointer-events: none; transition: opacity 0.3s ease;
+        }
+        .modal-mask.active { opacity: 1; pointer-events: auto; }
+        .modal-container {
+            background: white; border-radius: 25px; padding: 35px;
+            max-width: 520px; width: 90%; text-align: center;
+            border: 4px solid var(--accent-color);
+        }
+        .modal-score { font-size: 3rem; font-weight: 900; color: var(--primary-color); margin: 15px 0; }
+        .modal-feedback { font-size: 1.05rem; color: var(--text-color); font-weight: 700; line-height: 1.6; margin-bottom: 25px; }
+        .modal-btn {
+            background: var(--teal-color); color: white; border: none; padding: 12px 30px;
+            font-size: 1.05rem; font-weight: 700; border-radius: 14px; cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="confetti-canvas"></canvas>
+
+    <div class="container">
+        <header>
+            <h5>Giáo viên tạo: Ms Lê Hằng English</h5>
+        </header>
+
+        <div class="warning-box">
+            <h4>🏆 CHẶNG THỬ THÁCH: 50 CÂU WORD FORM TỔNG HỢP ÔN THI 🏆</h4>
+            <p>Đã khắc phục hoàn toàn lỗi font chữ. Hệ thống tự động hiển thị bảng phân tích cấu trúc chi tiết và Word Family sau mỗi lượt chọn câu hỏi con nhé!</p>
+        </div>
+
+        <div id="quiz-injector-node"></div>
+
+        <div class="submit-section">
+            <button class="submit-all-btn" onclick="processQuizEvaluation()">NỘP BÀI CHẤM ĐIỂM 🎉</button>
+        </div>
+    </div>
+
+    <div class="modal-mask" id="score-modal">
+        <div class="modal-container">
+            <h2>🏆 KẾT QUẢ KIỂM TRA 🏆</h2>
+            <div class="modal-score" id="score-text">0 / 50</div>
+            <div class="modal-feedback" id="feedback-text">Lời khuyên từ cô giáo...</div>
+            <button class="modal-btn" onclick="reloadQuizLayout()">Làm Lại Từ Đầu 🔄</button>
+        </div>
+    </div>
+
+    <script>
+        const AudioCtxClass = window.AudioContext || window.webkitAudioContext;
+        let audioContextInstance = null;
+
+        function triggerSoundFeedback(status) {
+            try {
+                if (!audioContextInstance) audioContextInstance = new AudioCtxClass();
+                const osc = audioContextInstance.createOscillator();
+                const gain = audioContextInstance.createGain();
+                osc.connect(gain); gain.connect(audioContextInstance.destination);
+
+                if (status === 'correct') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(523.25, audioContextInstance.currentTime);
+                    osc.frequency.setValueAtTime(783.99, audioContextInstance.currentTime + 0.1);
+                    gain.gain.setValueAtTime(0.15, audioContextInstance.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, audioContextInstance.currentTime + 0.3);
+                    osc.start(); osc.stop(audioContextInstance.currentTime + 0.3);
+                } else {
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(196, audioContextInstance.currentTime);
+                    osc.frequency.setValueAtTime(130, audioContextInstance.currentTime + 0.15);
+                    gain.gain.setValueAtTime(0.2, audioContextInstance.currentTime);
+                    osc.start(); osc.stop(audioContextInstance.currentTime + 0.35);
+                }
+            } catch (e) {}
+        }
+
+        // KHO DỮ LIỆU CHÍNH XÁC 50 CÂU ĐÃ SỬA LỖI PHÔNG VÀ MỞ RỘNG GIẢI THÍCH CHUYÊN SÂU
+        const dataset = [
+            { id: 1, text: "1. The duty of the police is the (MAINTAIN) of law and order.", options: ["maintenance", "maintain", "maintaining", "maintainable"], correct: "maintenance", exp: "<strong>Vị trí từ loại:</strong> Ô trống kẹp giữa mạo từ <em>the</em> và giới từ <em>of</em> → Chắc chắn phải điền một <strong>Danh từ</strong>.<br><strong>Mẹo chính tả:</strong> Danh từ của động từ <em>maintain</em> biến đổi đặc biệt thành <em>maintenance</em> (sự duy trì/sự bảo dưỡng). Con lưu ý từ này đổi đuôi '-tain' thành '-ten-'. Câu dịch: 'Nhiệm vụ của cảnh sát là duy trì luật pháp và trật tự.'<br><br>• Word Family: maintain (v) → maintenance (n)." },
+            { id: 2, text: "2. Our tomatoes are (RIPE) nicely; they'll be ready to eat in about a week.", options: ["ripening", "ripe", "ripen", "ripened"], correct: "ripening", exp: "<strong>Vị trí từ loại:</strong> Ô trống đứng sau trợ động từ tobe <em>are</em> và đứng trước trạng từ <em>nicely</em> → Cần điền một động từ dạng V-ing tạo thì Hiện tại tiếp diễn chỉ hành động đang tiến triển diễn ra.<br><strong>Ngữ cảnh:</strong> Những quả cà chua đang tự chín dần → Chuyển tính từ ripe thành động từ ripen (chín), sau đó thêm đuôi -ing thành <em>ripening</em>.<br><br>• Word Family: ripe (adj) → ripen (v) → ripeness (n)." },
+            { id: 3, text: "3. Look at this picture of Bill and his father - you can see the (LIKE) clearly, can't you?", options: ["likeness", "like", "liking", "likeable"], correct: "likeness", exp: "<strong>Vị trí từ loại:</strong> Đứng sau mạo từ xác định <em>the</em> đóng vai trò làm tân ngữ cho hành động nhìn thấy <em>see</em> → Cần điền một <strong>Danh từ</strong>.<br><strong>Ngữ cảnh:</strong> Nhìn bức ảnh của Bill và bố, người ta nhìn thấy rõ 'nét tương đồng, sự giống nhau' ngoại hình → Chọn danh từ đặc trưng <em>likeness</em>.<br><br>• Word Family: like (v/prep) ↔ dislike (v/n) → likeness (n - nét tương đồng) / liking (n - sự yêu thích)." },
+            { id: 4, text: "4. He said 'Good morning' in a most (FRIEND) way.", options: ["friendly", "unfriendly", "friend", "friendship"], correct: "friendly", exp: "<strong>Vị trí từ loại:</strong> Đứng trước danh từ phương thức <em>way</em> nằm trong cụm 'in a/an + Adj + way' → Cần điền một <strong>Tính từ</strong>.<br><strong>Ngữ cảnh:</strong> Lời chào buổi sáng lịch sự biểu thị phong thái 'thân thiện' → Chọn tính từ có cấu tạo đuôi '-ly' đặc biệt xuất phát từ danh từ là <em>friendly</em>.<br><br>• Word Family: friend (n) → friendship (n) → friendly (adj) ↔ unfriendly (adj)." },
+            { id: 5, text: "5. Playing for the national team for the first time was an (FORGET) experience for Hong Son.", options: ["unforgettable", "forgettable", "forgetful", "forgetting"], correct: "unforgettable", exp: "<strong>Vị trí từ loại:</strong> Đứng sau mạo từ <em>an</em> và đứng trước bổ nghĩa cho danh từ <em>experience</em> (trải nghiệm) → Cần điền một <strong>Tính từ</strong>.<br><strong>Ngữ cảnh:</strong> Lần đầu tiên khoác áo đội tuyển quốc gia phải là một kỷ niệm/trải nghiệm 'không thể nào quên' → Thêm tiền tố phủ định và hậu tố khả năng tạo thành tính từ <em>unforgettable</em>.<br><br>• Word Family: forget (v) → forgetful (adj - hay quên) → forgettable (adj - dễ quên) ↔ unforgettable (adj - không thể quên)." },
+            { id: 6, text: "6. 'This is not a good essay,' said the lecturer. 'I find your arguments (CONVINCE)", options: ["unconvincing", "convincing", "convinced", "convince"], correct: "unconvincing", exp: "<strong>Vị trí từ loại:</strong> Áp dụng cấu trúc đánh giá nhận định: <strong>find + something + Adjective</strong> → Cần điền một <strong>Tính từ</strong>.<br><strong>Ngữ cảnh phủ định:</strong> Giảng viên phê bài luận không tốt (not a good essay) chứng tỏ các lập luận đưa ra 'không có tính thuyết phục' → Chọn tính từ mang tiền tố phủ định là <em>unconvincing</em>.<br><br>• Word Family: convince (v) → convincing (adj) ↔ unconvincing (adj)." },
+            { id: 7, text: "7. It's a lovely old house, I agree, but can we afford to (MODERN) it.", options: ["modernize", "modern", "modernization", "modernity"], correct: "modernize", exp: "<strong>Vị trí từ loại:</strong> Đứng sau cấu trúc chỉ khả năng tài chính hành động <strong>afford to + V</strong> → Bắt buộc phải điền một <strong>Động từ nguyên mẫu</strong>.<br><strong>Ngữ cảnh:</strong> Liệu chúng ta có đủ tiền để 'hiện đại hóa' ngôi nhà cũ đáng yêu này không → Chọn động từ <em>modernize</em> (hoặc modernise).<br><br>• Word Family: modern (adj) → modernize (v) → modernization (n)." },
+            { id: 8, text: "8. In winter it is important for farmers to provide food and (WARM) for their animals.", options: ["warmth", "warm", "warmly", "warming"], correct: "warmth", exp: "<strong>Vị trí từ loại:</strong> Được kết nối bằng liên từ song hành <em>and</em> với danh từ thức ăn <em>food</em> → Vị trí này bắt buộc điền một <strong>Danh từ</strong> đồng bộ thành phần ngữ pháp.<br><strong>Ngữ cảnh:</strong> Cung cấp thức ăn và 'sự ấm áp / hơi ấm' cho động vật vào mùa đông → Danh từ trừu tượng của tính từ warm là <em>warmth</em>.<br><br>• Word Family: warm (adj/v) → warmly (adv) → warmth (n)." },
+            { id: 9, text: "9. Pele (COURAGE) Ronaldo to take part in 2002 World Cup.", options: ["encouraged", "encourage", "encouragement", "courageous"], correct: "encouraged", exp: "<strong>Vị trí từ loại:</strong> Đứng sau danh từ chủ ngữ Pele và đứng trước tân ngữ cụm 'Ronaldo to take part in' → Ô trống thiếu một <strong>Động từ chính</strong> gánh vác câu.<br><strong>Cấu trúc & Chia thì:</strong> Ta có công thức: <em>encourage sb to do sth</em> (khích lệ ai làm gì). Vì sự việc World Cup diễn ra vào năm 2002 trong quá khứ → Chia thì Quá khứ đơn thêm đuôi -ed thành <em>encouraged</em>.<br><br>• Word Family: courage (n) → encourage (v) → encouragement (n)." },
+            { id: 10, text: "10. (FLEXIBLE) is one of the qualities required of a social worker.", options: ["Flexibility", "Flexible", "Flexibly", "Flexibilities"], correct: "Flexibility", exp: "<strong>Vị trí từ loại:</strong> Đứng ở vị trí đầu câu làm nhiệm vụ giữ chức vụ **Chủ ngữ chính** đứng trước động từ số ít <em>is</em> → Bắt buộc điền một **Danh từ trừu tượng số ít**.<br><strong>Ngữ cảnh:</strong> 'Sự linh hoạt' là một trong những phẩm chất cần thiết của một nhân viên xã hội → Chọn danh từ <em>Flexibility</em>.<br><br>• Word Family: flexible (adj) ↔ inflexible (adj) → flexibility (n)." },
+            { id: 11, text: "11. (ENVIRONMENT) are doing their best to make people aware of the danger of air pollution.", options: ["Environmentalists", "Environmentalist", "Environment", "Environmental"], correct: "Environmentalists", exp: "<strong>Vị trí từ loại:</strong> Đứng đầu câu làm chủ ngữ đứng trước động từ hành động chia dạng số nhiều <em>are doing</em> → Cần điền một <strong>Danh từ chỉ người ở hình thái số nhiều</strong>.<br><strong>Ngữ cảnh:</strong> 'Các nhà bảo vệ môi trường' đang cố gắng hết sức để thức tỉnh người dân về nạn ô nhiễm → Chọn danh từ số nhiều <em>Environmentalists</em>.<br><br>• Word Family: environment (n) → environmental (adj) → environmentalist (n - nhà môi trường)." },
+            { id: 12, text: "12. Novelists are among the most (IMAGINE) people in the world.", options: ["imaginative", "imagination", "imaginary", "imaginable"], correct: "imaginative", exp: "<strong>Vị trí từ loại:</strong> Đứng trước danh từ con người <em>people</em> và sau trạng từ so sánh nhất <em>the most</em> → Cần điền một <strong>Tính từ</strong> miêu tả phẩm chất đặc điểm tâm lý (Adj + N).<br><strong>Ngữ cảnh phân biệt nghĩa:</strong> Các nhà tiểu thuyết là những người 'giàu trí tưởng tượng' → Chọn tính từ chỉ bản chất con người là <em>imaginative</em> (tránh nhầm với imaginary nghĩa là hư cấu, không có thật).<br><br>• Word Family: imagine (v) → imagination (n) → imaginative (adj - giàu tưởng tượng) / imaginary (adj - ảo, tưởng tượng)." },
+            { id: 13, text: "13. George and I have been friends since (CHILD) : he used to live next door.", options: ["childhood", "child", "children", "childish"], correct: "childhood", exp: "<strong>Vị trí từ loại:</strong> Đứng sau giới từ chỉ mốc thời gian bắt đầu <em>since</em> → Vị trí này cần điền một <strong>Danh từ trừu tượng chỉ một giai đoạn cuộc đời</strong>.<br><strong>Ngữ cảnh:</strong> George và tôi là bạn từ 'thời thơ ấu/tuổi thơ' → Chọn danh từ <em>childhood</em>.<br><br>• Word Family: child (n) → children (n-pl) → childhood (n - thời thơ ấu) → childish (adj - trẻ con, ích kỷ)." },
+            { id: 14, text: "14. Secondary education is (COMPEL) and free in many countries.", options: ["compulsory", "compulsion", "compulsively", "compel"], correct: "compulsory", exp: "<strong>Vị trí từ loại:</strong> Đứng sau động từ hệ từ tobe <em>is</em> và song hành kết nối với tính từ tự do <em>free</em> qua liên từ and → Cần điền một <strong>Tính từ</strong> gánh bổ ngữ câu.<br><strong>Ngữ cảnh:</strong> Giáo dục trung học là 'bắt buộc' và miễn phí ở nhiều quốc gia → Chọn tính từ <em>compulsory</em>.<br><br>• Word Family: compel (v) → compulsion (n) → compulsory (adj)." },
+            { id: 15, text: "15. The song has (OFFICE) been selected for the Sea Games 22, Vietnam.", options: ["officially", "official", "office", "officials"], correct: "officially", exp: "<strong>Vị trí từ loại:</strong> Nằm kẹp giữa trợ động từ cấu trúc hoàn thành <em>has</em> và động từ phân từ bị động <em>been selected</em> → Quy tắc từ loại yêu cầu điền một <strong>Trạng từ</strong> để bổ nghĩa cho hành động (has + Adv + been V3/ed).<br><strong>Ngữ cảnh:</strong> Bài hát đã 'một cách chính thức' được chọn làm ca khúc đại diện Sea Games → Chọn trạng từ <em>officially</em>.<br><br>• Word Family: office (n) → official (adj/n - quan chức) → officially (adv)." },
+            { id: 16, text: "16. Actually, there is no short cut to (MASTER) a foreign language.", options: ["mastering", "master", "mastery", "mastered"], correct: "mastering", exp: "<strong>Vị trí từ loại & Cấu trúc nâng cao:</strong> Ô trống đứng sau từ <em>to</em> nằm trong cụm từ danh từ cố định: <strong>short cut to + V-ing</strong> có nghĩa là 'con đường tắt/cách nhanh nhất để dẫn đến việc thực hiện hành động gì'. Do đó, từ loại ở đây bắt buộc phải chuyển sang dạng danh động từ thêm đuôi -ing là <em>mastering</em> (việc làm chủ/thành thạo ngôn ngữ)." },
+            { id: 17, text: "17. Leonardo Da Vince was a (SUCCEED) story of an artist and scientist.", options: ["successful", "success", "successfully", "succeed"], correct: "successful", exp: "<strong>Vị trí từ loại:</strong> Đứng trước danh từ câu chuyện <em>story</em> nằm trong cụm danh từ 'a... story' → Cần điền một <strong>Tính từ</strong> bổ nghĩa đặc tính (Adj + N).<br><strong>Ngữ cảnh:</strong> Leonardo Da Vinci là một câu chuyện 'thành công' vang dội → Chọn tính từ <em>successful</em>.<br><br>• Word Family: succeed (v) → success (n) → successful (adj) → successfully (adv)." },
+            { id: 18, text: "18. Your father is a bit (WEIGH) . I think he should go on a diet.", options: ["overweight", "weight", "weigh", "weightless"], correct: "overweight", exp: "<strong>Vị trí từ loại:</strong> Đứng sau hệ từ liên kết tobe <em>is</em> và trạng từ giảm nhẹ mức độ <em>a bit</em> → Cần điền một <strong>Tính từ</strong> chỉ đặc điểm cơ thể.<br><strong>Ngữ cảnh:</strong> Câu sau khuyên 'should go on a diet' (nên ăn kiêng giảm cân) → Bố con đang bị 'thừa cân/béo phì'. Ta thêm tiền tố vượt mức 'over-' tạo tính từ ghép <em>overweight</em>.<br><br>• Word Family: weigh (v) → weight (n) → overweight (adj/n)." },
+            { id: 19, text: "19. The police should impose heavy fines on those who drive (DANGER)", options: ["dangerously", "dangerous", "danger", "endanger"], correct: "dangerously", exp: "<strong>Vị trí từ loại:</strong> Đứng sau và bổ nghĩa phương thức trực tiếp cho động từ hành động lái xe thường <em>drive</em> ở cuối câu → Cần điền một <strong>Trạng từ cách thức</strong> (V + Adv).<br><strong>Ngữ cảnh:</strong> Cảnh sát nên phạt nặng những kẻ lái xe 'một cách nguy hiểm' → Chọn trạng từ <em>dangerously</em>.<br><br>• Word Family: danger (n) → endanger (v) → dangerous (adj) → dangerously (adv)." },
+            { id: 20, text: "20. He is OK, but quite (RELIABLE) at times.", options: ["unreliable", "reliable", "rely", "reliance"], correct: "unreliable", exp: "<strong>Vị trí từ loại:</strong> Đứng sau trạng từ mức độ <em>quite</em> gánh bổ ngữ câu → Cần điền một <strong>Tính từ</strong>.<br><strong>Ngữ cảnh trái nghĩa:</strong> Câu chứa liên từ chỉ sự tương phản đối lập <em>but</em> (Anh ấy ổn, NHƯNG...) đi kèm trạng ngữ 'at times' (đôi lúc) → Biểu thị nét tính cách tiêu cực không tốt: 'không đáng tin cậy'. Ta thêm tiền tố phủ định 'un-' tạo tính từ <em>unreliable</em>.<br><br>• Word Family: rely (v) → reliable (adj) ↔ unreliable (adj) → reliability (n)." },
+            { id: 21, text: "21. (ORIGIN) , Charles Darwin didn’t intend to publish his book On the Origin of Species.", options: ["Originally", "Original", "Origin", "Originate"], correct: "Originally", exp: "<strong>Vị trí từ loại:</strong> Đứng ở vị trí đầu câu và ngăn cách với toàn bộ mệnh đề chính bằng dấu phẩy → Cần điền một <strong>Trạng từ bổ nghĩa cho cả câu</strong>. Lưu ý viết hoa chữ cái đầu hàng: <em>Originally</em> (Ban đầu/Khởi thủy).<br><br>• Word Family: origin (n) → original (adj) → originally (adv) → originate (v)." },
+            { id: 22, text: "22. “(ACT) speak louder than words.”", options: ["Actions", "Action", "Active", "Activities"], correct: "Actions", exp: "<strong>Vị trí từ loại:</strong> Đứng đầu câu làm nhiệm vụ giữ chức vụ **Chủ ngữ chính** cho câu, đi liền trước động từ thường chia ở dạng số nhiều nguyên mẫu <em>speak</em> → Bắt buộc phải điền một **Danh từ số nhiều**.<br><strong>Thành ngữ cố định:</strong> Ta có câu thành ngữ nổi tiếng thế giới: <em>Actions speak louder than words</em> nghĩa là 'Hành động có giá trị hơn lời nói suông' → Điền danh từ số nhiều <em>Actions</em>." },
+            { id: 23, text: "23. Visitors said that the (HOSPITABLE) of the people in Vietnam was most unforgettable.", options: ["hospitality", "hospitable", "hospitally", "hospital"], correct: "hospitality", exp: "<strong>Vị trí từ loại:</strong> Kẹp giữa cấu trúc vị trí ngữ pháp mạo từ xác định <em>the</em> và giới từ sở hữu <em>of</em> làm nòng cốt chủ ngữ → Bắt buộc điền một <strong>Danh từ trừu tượng</strong>.<br><strong>Ngữ cảnh:</strong> Du khách khen ngợi 'lòng hiếu khách/sự mến khách' của con người Việt Nam → Chọn danh từ <em>hospitality</em>.<br><br>• Word Family: hospitable (adj) → hospitality (n)." },
+            { id: 24, text: "24. The explanation of the accident is very (CONFUSE)", options: ["confusing", "confused", "confusion", "confusingly"], correct: "confusing", exp: "<strong>Vị trí từ loại:</strong> Đứng sau hệ từ tobe <em>is</em> và trạng từ mức độ <em>very</em> ở cuối câu → Cần một <strong>Tính từ</strong>.<br><strong>Mẹo chọn đuôi -ing/-ed:</strong> Chủ ngữ của câu là danh từ chỉ vật thể trừu tượng 'The explanation' (Lời giải thích về vụ tai nạn). Để miêu tả tính chất cốt lõi của sự vật gây ra cảm giác hoang mang, bối rối cho người nghe, ta chọn tính từ đuôi <strong>'-ing'</strong> là <em>confusing</em>.<br><br>• Word Family: confuse (v) → confusion (n) → confused (adj - người) / confusing (adj - vật)." },
+            { id: 25, text: "25. One of the (STRONG) of English is that it is becoming simpler and simpler.", options: ["strengths", "strength", "strong", "strongly"], correct: "strengths", exp: "<strong>Vị trí từ loại & Cấu trúc:</strong> Nằm trong cấu trúc ngữ pháp định lượng: <strong>One of the + Danh từ số nhiều</strong> (Một trong những cái gì...). Do đó từ điền vào phải là một danh từ ở hình thái số nhiều.<br><strong>Ngữ cảnh:</strong> Một trong những 'điểm mạnh/ưu điểm' của tiếng Anh → Danh từ của tính từ strong là strength, chuyển số nhiều thành <em>strengths</em>.<br><br>• Word Family: strong (adj) → strongly (adv) → strength (n) → strengths (n-pl)." },
+            { id: 26, text: "26. A right amount of calcium added to our food will help to (SOLID) our weak bones.", options: ["solidify", "solid", "solidity", "solidly"], correct: "solidify", exp: "<strong>Vị trí từ loại:</strong> Đứng sau cấu trúc chỉ mục đích hành động hỗ trợ <strong>help to + V</strong> → Vị trí này bắt buộc phải điền một <strong>Động từ nguyên mẫu</strong>.<br><strong>Ngữ cảnh:</strong> Lượng canxi vừa đủ giúp 'làm cho xương chắc khỏe / hóa rắn' những khúc xương yếu → Chuyển tính từ solid thành động từ đuôi '-ify' là <em>solidify</em>.<br><br>• Word Family: solid (adj/n) → solidly (adv) → solidity (n) → solidify (v)." },
+            { id: 27, text: "27. In ancient Greece, the owl was a symbol of (WISE)", options: ["wisdom", "wise", "wisely", "wiseness"], correct: "wisdom", exp: "<strong>Vị trí từ loại:</strong> Đứng sau giới từ chỉ nội dung mối quan hệ <em>of</em> ở cuối câu → Vị trí này cần điền một <strong>Danh từ trừu tượng</strong> làm tân ngữ.<br><strong>Ngữ cảnh:</strong> Ở Hy Lạp cổ đại, chim cú mèo là biểu tượng của 'trí tuệ / sự khôn ngoan' → Danh từ tương ứng là <em>wisdom</em>.<br><br>• Word Family: wise (adj) → wisely (adv) → wisdom (n)." },
+            { id: 28, text: "28. Laser beams can kill cancer cells while leaving the surrounding ones (HARM)", options: ["unharmed", "harmless", "harm", "harmful"], correct: "unharmed", exp: "<strong>Vị trí từ loại:</strong> Áp dụng cấu trúc động từ trạng thái tác động: <strong>leave + tân ngữ + Adjective</strong> (để lại cái gì đó ở trạng thái như thế nào). Vị trí này cần điền một <strong>Tính từ</strong>.<br><strong>Ngữ cảnh y học:</strong> Tia laser tiêu diệt tế bào ung thư trong khi để lại các tế bào xung quanh trạng thái 'không bị tổn hại / lành lặn' → Chọn tính từ phân từ mang tiền tố phủ định ngoại cảnh tác động là <em>unharmed</em>.<br><br>• Word Family: harm (n/v) → harmful (adj - có hại) ↔ harmless (adj - vô hại) → unharmed (adj - không bị tổn thương)." },
+            { id: 29, text: "29. Freedom of (SPEAK) is one of the fundamental rights.", options: ["speech", "speaking", "speak", "spoken"], correct: "speech", exp: "<strong>Cụm từ danh từ ghép cố định:</strong> Ta có thuật ngữ luật pháp chính trị thế giới vô cùng quen thuộc: <strong>Freedom of speech</strong> có nghĩa là 'Quyền tự do ngôn luận'. Do đó, từ loại cần điền sau giới từ of ở đây bắt buộc phải là danh từ biến đổi đặc biệt của động từ speak là <em>speech</em> (lời nói/ngôn luận)." },
+            { id: 30, text: "30. What old people fear most is (LONELY) .", options: ["loneliness", "lonely", "alone", "lonesome"], correct: "loneliness", exp: "<strong>Vị trí từ loại:</strong> Đứng sau động từ hệ từ tobe <em>is</em> ở cuối câu đóng vai trò làm bổ ngữ nhận diện giải thích cho cả cụm chủ ngữ dài phía trước → Cần điền một <strong>Danh từ trừu tượng</strong>.<br><strong>Ngữ cảnh:</strong> Điều người già sợ nhất chính là 'sự cô đơn/nỗi cô độc' → Chọn danh từ đuôi '-ness' là <em>loneliness</em>.<br><br>• Word Family: lonely (adj) → loneliness (n)." },
+            { id: 31, text: "31. This volcano is dead; it has been (ACT) for more than a century.", options: ["inactive", "active", "action", "activity"], correct: "inactive", exp: "<strong>Vị trí từ loại:</strong> Đứng sau cấu trúc thì hiện tại hoàn thành hệ từ <em>has been</em> → Cần điền một <strong>Tính từ</strong> gánh bổ ngữ.<br><strong>Ngữ cảnh trái nghĩa:</strong> Câu trước khẳng định 'This volcano is dead' (Ngọn núi lửa này đã chết/tắt rồi) → Nó trạng thái 'không còn hoạt động / ngủ yên' suốt hơn một thế kỷ qua. Ta thêm tiền tố phủ định 'in-' tạo tính từ <em>inactive</em>.<br><br>• Word Family: act (v/n) → active (adj - hoạt động) ↔ inactive (adj) → activity (n)." },
+            { id: 32, text: "32. There's a serious (SHORT) of food in the disaster area.", options: ["shortage", "short", "shortly", "shorten"], correct: "shortage", exp: "<strong>Vị trí từ loại:</strong> Đứng sau mạo từ số ít <em>a</em> và tính từ miêu tả mức độ nguy cấp <em>serious</em> → Vị trí này bắt buộc phải điền một <strong>Danh từ</strong> (a + Adj + N).<br><strong>Ngữ cảnh:</strong> Có một 'sự thiếu hụt' lương thực nghiêm trọng tại vùng thảm họa → Danh từ chỉ sự khan hiếm thiếu thốn là <em>shortage</em>.<br><br>• Word Family: short (adj) → shorten (v - làm ngắn) → shortage (n - sự thiếu hụt)." },
+            { id: 33, text: "33. He's the only child in his family and hardly enjoys (BROTHER) .", options: ["brotherhood", "brother", "brotherly", "brothers"], correct: "brotherhood", exp: "<strong>Vị trí từ loại:</strong> Đứng sau và làm tân ngữ tiếp nhận trực tiếp cho động từ chỉ cảm xúc hưởng thụ <em>enjoys</em> → Cần điền một <strong>Danh từ trừu tượng chỉ tình cảm</strong>.<br><strong>Ngữ cảnh:</strong> Cậu ta là con một trong gia đình nên hầu như không bao giờ được tận hưởng 'tình anh em' → Chọn danh từ trừu tượng có hậu tố '-hood' là <em>brotherhood</em>.<br><br>• Word Family: brother (n) → brotherly (adj - như anh em) → brotherhood (n - tình anh em)." },
+            { id: 34, text: "34. Nobody is happy with their (CONVINCE) explanations they gave for the failure.", options: ["unconvincing", "convincing", "convinced", "convince"], correct: "unconvincing", exp: "<strong>Vị trí từ loại:</strong> Đứng trước bổ nghĩa tính chất cho danh từ các lời giải thích <em>explanations</em> nằm sau tính từ sở hữu their → Cần điền một <strong>Tính từ</strong>.<br><strong>Ngữ cảnh phủ định:</strong> Không ai hạnh phúc (Nobody is happy) với những lời giải thích đưa ra giải trình cho 'sự thất bại' (failure) → Lời giải thích 'không có tính thuyết phục'. Chọn tính từ phủ định <em>unconvincing</em> (tương tự câu 6)." },
+            { id: 35, text: "35. In nursing, women tend to (NUMBER) men by four to one.", options: ["outnumber", "number", "numbered", "numerous"], correct: "outnumber", exp: "<strong>Vị trí từ loại:</strong> Đứng sau cụm từ khuyết thiếu chỉ xu hướng hành vi <strong>tend to + V</strong> → Vị trí này bắt buộc điền một <strong>Động từ nguyên mẫu</strong>.<br><strong>Ngữ cảnh vượt trội số lượng:</strong> Trong ngành điều dưỡng, phụ nữ thường 'vượt trội hơn hẳn về số lượng' so với nam giới theo tỷ lệ 4:1 → Thêm tiền tố vượt trội 'out-' tạo động từ chuyên biệt là <em>outnumber</em>.<br><br>• Word Family: number (n/v) → numerous (adj - nhiều) → outnumber (v - đông hơn)." },
+            { id: 36, text: "36. \"Bye-bye\" is a more (FORM) word than \"Goodbye\".", options: ["informal", "formal", "formally", "formality"], correct: "informal", exp: "<strong>Vị trí từ loại:</strong> Đứng trước danh từ từ vựng <em>word</em> nằm trong cấu trúc so sánh hơn của tính từ 'a more... word than' → Cần điền một <strong>Tính từ</strong> bổ nghĩa (Adj + N).<br><strong>Ngữ cảnh phân biệt nghĩa:</strong> Từ 'Bye-bye' dùng thân mật, suồng sã ngày thường nên nó là một từ 'không trang trọng' so với từ Goodbye → Thêm tiền tố phủ định 'in-' tạo tính từ <em>informal</em>.<br><br>• Word Family: formal (adj - trang trọng) ↔ informal (adj - thân mật, không trang trọng) → formality (n)." },
+            { id: 37, text: "37. Tests are often carried out to detect genetic (NORMAL) before birth.", options: ["abnormalities", "abnormality", "normal", "normally"], correct: "abnormalities", exp: "<strong>Vị trí từ loại:</strong> Làm tân ngữ đứng sau bổ nghĩa loại hình cho tính từ <em>genetic</em> (thuộc di truyền) sau hành động phát hiện <em>detect</em> → Cần điền một danh từ số nhiều.<br><strong>Ngữ cảnh y học:</strong> Các xét nghiệm trước sinh được thực hiện để phát hiện 'những dị tật bẩm sinh / sự bất thường' về mặt di truyền → Chọn danh từ mang tiền tố phủ định số nhiều biến đổi đuôi đặc biệt là <em>abnormalities</em>.<br><br>• Word Family: normal (adj) → normalize (v) → abnormality (n) → số nhiều: abnormalities (sự bất thường/dị tật)." },
+            { id: 38, text: "38. It's very (SENSE) of you to bring your umbrella today.", options: ["sensible", "sensitive", "sensibly", "senseless"], correct: "sensible", exp: "<strong>Vị trí từ loại & Cấu trúc:</strong> Nằm trong cấu trúc khen ngợi hành vi con người: <strong>It's very + Adjective + of someone + to-V</strong> → Cần điền một tính từ bổ ngữ.<br><strong>Ngữ cảnh phân biệt nghĩa:</strong> Việc chủ động mang theo ô ngày hôm nay thể hiện con là một người 'khôn ngoan, biết suy nghĩ hợp lý trước thời tiết' → Chọn tính từ chỉ sự khôn ngoan là <em>sensible</em> (tránh chọn sensitive vì sensitive mang nghĩa là nhạy cảm, dễ xúc động).<br><br>• Word Family: sense (n/v) → sensible (adj - khôn ngoan) / sensitive (adj - nhạy cảm) → sensibly (adv)." },
+            { id: 39, text: "39. (ADAPT) to a new environment is a difficult thing for old people.", options: ["Adapting", "Adaptation", "Adapt", "Adaptive"], correct: "Adapting", exp: "<strong>Vị trí từ loại:</strong> Đứng đầu câu làm chủ ngữ chính kéo dài của mệnh đề đi liền giới từ to đứng trước động từ 'is' → Vị trí này ta cần điền một <strong>Danh động từ gánh chủ ngữ (Gerund - V_ing)</strong> chỉ việc thực hiện hành động.<br><strong>Ngữ cảnh:</strong> 'Việc thích nghi' với môi trường mới là điều khó khăn với người già → Điền dạng V-ing là <em>Adapting</em> (hoặc danh từ trừu tượng Adaptation, tuy nhiên xét hành động chủ thể đi liền giới từ 'to a new env' thì dùng danh động từ V-ing mượt mà nhất).<br><br>• Word Family: adapt (v) → adaptation (n) → adapting (gerund)." },
+            { id: 40, text: "40. The result is impossible to predict with any degree of (CERTAIN) .", options: ["certainty", "certain", "certainly", "uncertainty"], correct: "certainty", exp: "<strong>Vị trí từ loại:</strong> Đứng cuối câu sau cụm từ đo lường sắc thái mức độ <em>with any degree of</em> → Vị trí này bắt buộc phải điền một <strong>Danh từ trừu tượng</strong>.<br><strong>Ngữ cảnh:</strong> Kết quả này không thể dự đoán với bất kỳ 'sự chắc chắn' nào cả → Chọn danh từ khẳng định là <em>certainty</em>.<br><br>• Word Family: certain (adj) → certainly (adv) → certainty (n) ↔ uncertainty (n)." },
+            { id: 41, text: "41. Detroit is renowned for the (PRODUCE) of cars.", options: ["production", "product", "produce", "productive"], correct: "production", exp: "<strong>Vị trí từ loại:</strong> Kẹp giữa mạo từ xác định <em>the</em> và giới từ <em>of</em> ở cuối câu → Bắt buộc phải điền một <strong>Danh từ chỉ ngành nghề/sự việc</strong>.<br><strong>Ngữ cảnh:</strong> Thành phố Detroit nổi tiếng về 'sự sản xuất / ngành sản xuất' xe hơi quy mô lớn → Chọn danh từ tiến trình hệ thống là <em>production</em> (tránh chọn product là sản phẩm đơn lẻ).<br><br>• Word Family: produce (v) → product (n - sản phẩm) → production (n - sự sản xuất) → productive (adj)." },
+            { id: 42, text: "42. If you make a good (IMPRESS) at the interview, you will get the job.", options: ["impression", "impress", "impressive", "impressively"], correct: "impression", exp: "<strong>Vị trí từ loại:</strong> Đứng sau mạo từ <em>a</em> và tính từ khen ngợi <em>good</em> làm tân ngữ trực tiếp → Cần điền một <strong>Danh từ</strong> (a + Adj + N).<br><strong>Cấu trúc cụm cố định:</strong> Ta có cụm hành động cực kỳ nổi tiếng luôn thi: <strong>make a good impression on someone / at somewhere</strong> nghĩa là 'tạo ấn tượng tốt với ai / tại đâu' → Điền danh từ <em>impression</em>.<br><br>• Word Family: impress (v) → impression (n) → impressive (adj)." },
+            { id: 43, text: "43. Teaching and medicine are more than (OCCUPY) , they're professions.", options: ["occupations", "occupation", "occupy", "occupied"], correct: "occupations", exp: "<strong>Vị trí từ loại:</strong> Đứng làm danh từ vị ngữ số nhiều bổ nghĩa cho cặp đôi hai chủ ngữ song hành nối bằng chữ and là 'Teaching and medicine' (Ngành dạy học và y khoa) → Cần một <strong>Danh từ số nhiều chỉ công việc</strong>.<br><strong>Ngữ cảnh:</strong> Chúng không chỉ đơn thuần là 'những nghề nghiệp kiếm sống thông thường' mà là những sự nghiệp cao quý → Chọn danh từ số nhiều <em>occupations</em>.<br><br>• Word Family: occupy (v) → occupation (n) → occupations (n-pl)." },
+            { id: 44, text: "44. My history teacher has a vast (KNOW) of past events.", options: ["knowledge", "know", "knowledgeable", "knowingly"], correct: "knowledge", exp: "<strong>Vị trí từ loại:</strong> Đứng sau mạo từ số ít <em>a</em> và tính từ mô tả quy mô rộng lớn <em>vast</em> → Vị trí này cần điền một <strong>Danh từ không đếm được</strong> (a + Adj + N).<br><strong>Ngữ cảnh:</strong> Giáo viên lịch sử của tôi có một 'kho tàng kiến thức / sự hiểu biết' rộng lớn về các sự kiện quá khứ → Danh từ tương ứng là <em>knowledge</em>.<br><br>• Word Family: know (v) → knowledge (n) → knowledgeable (adj - am hiểu)." },
+            { id: 45, text: "45. You are never too old to go to college and gain some (QUALIFY) .", options: ["qualifications", "qualification", "qualify", "qualified"], correct: "qualifications", exp: "<strong>Vị trí từ loại:</strong> Đứng sau lượng từ hạn định <strong>some</strong> làm tân ngữ trực tiếp gặt hái sau hành động <em>gain</em> → Vị trí này cần điền một <strong>Danh từ đếm được ở hình thái số nhiều</strong>.<br><strong>Ngữ cảnh:</strong> Đi học đại học để tích lũy 'các bằng cấp/chứng chỉ học thuật' → Chọn danh từ số nhiều <em>qualifications</em>.<br><br>• Word Family: qualify (v) → qualification (n) → qualifications (n-pl) → qualified (adj)." },
+            { id: 46, text: "46. My greatest (ACHIEVE) was graduating from the university.", options: ["achievement", "achieve", "achievements", "achievable"], correct: "achievement", exp: "<strong>Vị trí từ loại:</strong> Đứng sau tính từ sở hữu kết hợp so sánh nhất <em>My greatest</em> làm chủ ngữ số ít đứng trước tobe 'was' → Cần điền một <strong>Danh từ số ít chỉ thành tựu</strong>.<br><strong>Ngữ cảnh:</strong> 'Thành tựu/thành tích' lớn nhất của cuộc đời tôi là tốt nghiệp đại học → Chọn danh từ số ít <em>achievement</em>.<br><br>• Word Family: achieve (v) → achievement (n) → achievements (n-pl)." },
+            { id: 47, text: "47. The weatherman said there is a strong (POSSIBLE) of rain today.", options: ["possibility", "possible", "possibly", "impossible"], correct: "possibility", exp: "<strong>Vị trí từ loại:</strong> Đứng sau mạo từ số ít <em>a</em> và tính từ khẳng định chắc chắn <em>strong</em> → Vị trí này cần điền một <strong>Danh từ</strong> (a + Adj + N).<br><strong>Ngữ cảnh:</strong> Người báo thời tiết nói rằng có 'khả năng/nguy cơ lớn' trời sẽ mưa hôm nay → Danh từ chỉ khả năng xảy ra là <em>possibility</em>.<br><br>• Word Family: possible (adj) ↔ impossible (adj) → possibility (n)." },
+            { id: 48, text: "48. Some old laws are no longer (EFFECT) .", options: ["effective", "effect", "effectively", "effectiveness"], correct: "effective", exp: "<strong>Vị trí từ loại:</strong> Đứng sau cụm từ hệ từ trạng thái phủ định kéo dài **are no longer** (không còn... nữa) ở cuối câu → Vị trí này cần điền một **Tính từ** giữ vai trò bổ ngữ.<br><strong>Ngữ cảnh:</strong> Một số bộ luật cũ kỹ giờ đây không còn 'có hiệu lực / có hiệu quả thi hành' nữa → Chọn tính từ <em>effective</em>.<br><br>• Word Family: effect (n) → effective (adj) → effectively (adv)." },
+            { id: 49, text: "49. Athens is (FAME) for its ancient buildings.", options: ["famous", "fame", "famously", "infamous"], correct: "famous", exp: "<strong>Vị trí từ loại & Cấu trúc cố định:</strong> Ô trống đứng sau động từ hệ từ tobe <em>is</em> và liên kết giới từ <em>for</em> phía sau → Áp dụng công thức tính từ cố định: <strong>be famous for something</strong> có nghĩa là 'nổi tiếng vì cái gì'. Do đó chọn tính từ <em>famous</em>.<br><br>• Word Family: fame (n) → famous (adj) → famously (adv)." },
+            { id: 50, text: "50. He was caught shoplifting so now he has a (CRIME) record.", options: ["criminal", "crime", "criminally", "criminality"], correct: "criminal", exp: "<strong>Vị trí từ loại:</strong> Đứng trước danh từ hồ sơ lý lịch <em>record</em> nằm trong cụm 'a... record' → Cần điền một danh từ phụ trợ hoặc một <strong>Tính từ bổ nghĩa phân loại lý lịch</strong> (Adj + N).<br><strong>Ngữ cảnh cố định:</strong> Ta có cụm từ thuật ngữ pháp lý luôn đi liền với nhau: <strong>criminal record</strong> nghĩa là 'tiền án tiền sự / hồ sơ phạm tội'. Do đó chọn tính từ <em>criminal</em>.<br><br>• Word Family: crime (n - vụ tội phạm) → criminal (adj/n - thuộc tội phạm / tên tội phạm)." }
+        ];
+
+        let studentAnswersTrack = {};
+
+        function mixOptionsRandomly(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        function buildQuizLayout() {
+            const rootNode = document.getElementById('quiz-injector-node');
+            rootNode.innerHTML = "";
+
+            dataset.forEach((item, index) => {
+                const card = document.createElement('div');
+                card.className = 'question-card';
+                card.id = `q-card-block-${item.id}`;
+
+                let randomizedOptions = [...item.options];
+                mixOptionsRandomly(randomizedOptions);
+
+                let buttonsListMarkup = `<div class="options-list">`;
+                randomizedOptions.forEach((textOption, optIdx) => {
+                    const alphabetPrefix = ["A", "B", "C", "D"];
+                    const statusCheck = (textOption === item.correct);
+                    buttonsListMarkup += `
+                        <button class="option-btn" data-correct="${statusCheck}" onclick="validateUserClick(this, ${item.id})">
+                            <strong>${alphabetPrefix[optIdx]}.</strong> ${textOption}
+                        </button>
+                    `;
+                });
+                buttonsListMarkup += `</div>`;
+
+                card.innerHTML = `
+                    <div class="card-meta-title">Câu kiểm tra Word Form số ${index + 1} / 50</div>
+                    <div class="question-text">${item.text}</div>
+                    ${buttonsListMarkup}
+                    <div class="explanation-box" id="explain-box-id-${item.id}">
+                        <div class="explanation-title">📌 BẢNG PHÂN TÍCH CHUYÊN SÂU KHÔNG LỖI FONT:</div>
+                        <div class="explanation-content">${item.exp}</div>
+                    </div>
+                `;
+                rootNode.appendChild(card);
+            });
+        }
+
+        function validateUserClick(buttonElement, questionId) {
+            if (studentAnswersTrack[questionId] !== undefined) return;
+
+            const isCorrect = buttonElement.getAttribute('data-correct') === 'true';
+            studentAnswersTrack[questionId] = isCorrect;
+
+            const currentCardNode = document.getElementById(`q-card-block-${questionId}`);
+            const siblingButtons = currentCardNode.querySelectorAll('.option-btn');
+
+            if (isCorrect) {
+                buttonElement.classList.add('correct');
+                triggerSoundFeedback('correct');
+                launchConfettiEffect();
+            } else {
+                buttonElement.classList.add('wrong');
+                currentCardNode.classList.add('shake-animation');
+                triggerSoundFeedback('wrong');
+
+                siblingButtons.forEach(btn => {
+                    if (btn.getAttribute('data-correct') === 'true') {
+                        btn.classList.add('correct');
+                    }
+                });
+
+                setTimeout(() => {
+                    currentCardNode.classList.remove('shake-animation');
+                }, 450);
+            }
+
+            siblingButtons.forEach(btn => btn.classList.add('disabled'));
+            document.getElementById(`explain-box-id-${questionId}`).style.display = "block";
+        }
+
+        const canvasElement = document.getElementById('confetti-canvas');
+        const ctxNode = canvasElement.getContext('2d');
+        let confettiCollection = [];
+
+        function dynamicCanvasResize() {
+            canvasElement.width = window.innerWidth;
+            canvasElement.height = window.innerHeight;
+        }
+        window.addEventListener('resize', dynamicCanvasResize);
+        dynamicCanvasResize();
+
+        function launchConfettiEffect() {
+            const colors = ['#FF4757', '#00D26A', '#8854C0', '#FDCB6E', '#00C9A7', '#FFFFFF'];
+            for (let i = 0; i < 35; i++) {
+                confettiCollection.push({
+                    x: Math.random() * canvasElement.width,
+                    y: Math.random() * canvasElement.height - canvasElement.height,
+                    size: Math.random() * 6 + 6,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    speedX: Math.random() * 4 - 2,
+                    speedY: Math.random() * 4 + 4,
+                    rotation: Math.random() * 360,
+                    rotationSpeed: Math.random() * 4 - 2
+                });
+            }
+        }
+
+        function animationLoop() {
+            ctxNode.clearRect(0, 0, canvasElement.width, canvasElement.height);
+            confettiCollection.forEach((p, index) => {
+                p.x += p.speedX; p.y += p.speedY; p.rotation += p.rotationSpeed;
+                ctxNode.save();
+                ctxNode.translate(p.x, p.y);
+                ctxNode.rotate((p.rotation * Math.PI) / 180);
+                ctxNode.fillStyle = p.color;
+                ctxNode.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
+                ctxNode.restore();
+                if (p.y > canvasElement.height) {
+                    confettiCollection.splice(index, 1);
+                }
+            });
+            requestAnimationFrame(animationLoop);
+        }
+        requestAnimationFrame(animationLoop);
+
+        function processQuizEvaluation() {
+            let totalQuestions = dataset.length;
+            let correctCount = 0;
+
+            dataset.forEach(q => {
+                if (studentAnswersTrack[q.id] === true) {
+                    correctCount++;
+                }
+            });
+
+            let percentageResult = (correctCount / totalQuestions) * 100;
+            let finalTeacherComment = "";
+
+            if (percentageResult < 50) {
+                finalTeacherComment = "Nền tảng cấu trúc từ loại câu cần cố gắng thêm con nhé. Con hãy xem kỹ phần giải thích ngữ cảnh và ghi nhớ bảng Word Family của từng câu nhé!";
+            } else if (percentageResult >= 50 && percentageResult <= 80) {
+                finalTeacherComment = "Kết quả rất tốt! Con đã nắm vững quy tắc nhận diện danh từ số nhiều, các hậu tố và tiền tố phủ định đặc trưng.";
+            } else {
+                finalTeacherComment = "Tuyệt vời, phản xạ cấu trúc từ loại của con đạt điểm tuyệt đối chuẩn học sinh giỏi! Hãy tiếp tục phát huy con nhé.";
+            }
+
+            document.getElementById('score-text').innerText = `${correctCount} / ${totalQuestions}`;
+            document.getElementById('feedback-text').innerText = finalTeacherComment;
+            document.getElementById('score-modal').classList.add('active');
+
+            if (percentageResult >= 75) {
+                for (let k = 0; k < 5; k++) {
+                    setTimeout(launchConfettiEffect, k * 250);
+                }
+            }
+        }
+
+        function reloadQuizLayout() {
+            studentAnswersTrack = {};
+            confettiCollection = [];
+            document.getElementById('score-modal').classList.remove('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            setTimeout(buildQuizLayout, 400);
+        }
+
+        window.onload = function() {
+            buildQuizLayout();
+        };
+    </script>
+</body>
+</html>
